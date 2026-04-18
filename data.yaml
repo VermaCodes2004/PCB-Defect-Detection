@@ -1,0 +1,6 @@
+
+train: /content/drive/MyDrive/PCB_Project/dataset/train/images
+val: /content/drive/MyDrive/PCB_Project/dataset/val/images
+
+nc: 6
+names: ['open_circuit','short','mouse_bite','spur','spurious_copper','missing_hole']

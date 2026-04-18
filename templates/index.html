@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>PCB AI Inspection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      letter-spacing: 0.3px;
+      font-weight: bold;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+
+      background: #f5f7fa;
+      color: #1e293b;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 80px;
+
+      background: linear-gradient(to left,
+          #bbf7d0 0%,
+          #ecfdf5 40%,
+          #ffffff 100%);
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -150px;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+
+      background: radial-gradient(circle,
+          rgba(34, 197, 94, 0.4),
+          transparent 70%);
+
+      filter: blur(80px);
+    }
+
+    .hero-left,
+    .hero-right {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-left {
+      max-width: 50%;
+    }
+
+    .hero-left h1 {
+      font-size: 48px;
+      color: #065f46;
+    }
+
+    .hero-left p {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    .hero-left button {
+      margin-top: 20px;
+      padding: 14px 30px;
+      background: #22c55e;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* RIGHT SIDE */
+    .hero-right {
+      position: relative;
+      width: 450px;
+      height: 450px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .circle1,
+    .circle2 {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(34, 197, 94, 0.3);
+    }
+
+    .circle1 {
+      width: 450px;
+      height: 450px;
+      animation: rotate 20s linear infinite;
+    }
+
+    .circle2 {
+      width: 300px;
+      height: 300px;
+      animation: rotateReverse 15s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rotateReverse {
+      from {
+        transform: rotate(360deg);
+      }
+
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    .pcb-image img {
+      width: 320px;
+      mix-blend-mode: multiply;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    /* SECTION */
+    .section {
+      padding: 80px 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    #defects {
+      display: none;
+    }
+
+    .card {
+      width: 40%;
+      min-height: fit-content;
+      padding: 20px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .card:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h3 {
+      color: #22c55e;
+    }
+
+    .drop-zone {
+      border: 2px dashed #22c55e;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      background: #f0fdf4;
+      cursor: pointer;
+    }
+
+    img {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #22c55e;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #defects {
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      color: #22c55e;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 13px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* Severity colors */
+    .low {
+      background: #28a745;
+      /* green */
+    }
+
+    .medium {
+      background: #ffc107;
+      /* yellow */
+      color: black;
+    }
+
+    .high {
+      background: #dc3545;
+      /* red */
+    }
+
+    /* Decision colors */
+    .reject {
+      background: #dc3545;
+    }
+
+    .inspect {
+      background: #ffc107;
+      color: black;
+    }
+
+    .rework {
+      background: #17a2b8;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <h1>PCB Defect Detection</h1>
+      <p>AI-based system to detect PCB defects and analyze severity.</p>
+
+      <button onclick="document.getElementById('upload-section').scrollIntoView()">
+        Upload & Analyze
+      </button>
+    </div>
+
+    <div class="hero-right">
+      <div class="circle1"></div>
+      <div class="circle2"></div>
+
+      <div class="pcb-image">
+        <img src="{{ url_for('static', filename='pcbimage.png') }}" />
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD SECTION -->
+  <div class="section" id="upload-section">
+    <div class="container">
+      <!-- DEFECT -->
+      <div class="card">
+        <h3>Defect PCB</h3>
+
+        <div class="drop-zone" onclick="fileInput1.click()">
+          Upload Defect Image
+          <input type="file" id="fileInput1" hidden />
+        </div>
+
+        <img id="preview1" />
+      </div>
+
+      <!-- RESULT -->
+      <div class="card">
+        <h3>Result</h3>
+
+        <p><b>Defect Details:</b></p>
+        <div id="defects"></div>
+
+        <p>Severity: <span id="severity" class="badge">--</span></p>
+        <p>Decision: <span id="decision" class="badge">--</span></p>
+
+        <img id="output" />
+
+        <button onclick="upload()">Analyze</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</html>
