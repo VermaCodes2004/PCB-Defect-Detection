@@ -107,7 +107,7 @@ python main.py
 
 ## 10. Author
 
-Chandraprakash H. Verma
-GitHub: https://github.com/VermaCodes2004
+* Chandraprakash H. Verma
+* GitHub: https://github.com/VermaCodes2004
 
 ---
